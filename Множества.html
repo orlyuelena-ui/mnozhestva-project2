@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Множества: собери друзей | Сетевой проект</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f7 100%);
+            color: #1a2c3e;
+            line-height: 1.45;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* хедер с эмодзи-стилем */
+        .hero {
+            background: linear-gradient(135deg, #1e3c4c 0%, #2b5c6f 100%);
+            padding: 2rem 2rem 1.8rem 2rem;
+            color: white;
+            border-bottom: 5px solid #ffcd7e;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #ffcd7e;
+            color: #1e3c4c;
+            font-size: 1.8rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-top: 0.75rem;
+            opacity: 0.9;
+            font-style: italic;
+            border-left: 4px solid #ffcd7e;
+            padding-left: 1rem;
+        }
+
+        /* сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            overflow: hidden;
+            border: 1px solid #e9edf2;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: #f0f4f9;
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.4rem;
+            border-bottom: 3px solid #ffcd7e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header i {
+            font-size: 1.6rem;
+        }
+
+        .card-content {
+            padding: 1.2rem 1.5rem 1.6rem;
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: #1e4a6b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.7rem;
+        }
+
+        .role-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.7rem 0;
+        }
+
+        .role {
+            background: #eef2fa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .plan-step {
+            margin-bottom: 1rem;
+            border-left: 4px solid #ffcd7e;
+            padding-left: 0.8rem;
+        }
+
+        .plan-step strong {
+            color: #2b5c6f;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #ccc, transparent);
+        }
+
+        .footer {
+            background: #1e2f3a;
+            color: #cddfe7;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid #3a5a68;
+        }
+
+        .questions {
+            background: #fef7e8;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .inline-icon {
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>
+            🧩 МНОЖЕСТВА: СОБЕРИ ДРУЗЕЙ
+            <span>7 класс</span>
+        </h1>
+        <div class="tagline">«Чётко, ясно, без проблем — разберёмся с множеством совсем!»</div>
+        <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem;">
+            <span>🏛 ГрГУ имени Янки Купалы</span>
+            <span>👩‍🏫 Автор: Орлюк Елена Витольдовна</span>
+            <span>📧 orlyuelena@gmail.com</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- ЦЕЛЬ ПРОЕКТА / КОРОТКО -->
+        <div class="card">
+            <div class="card-header">
+                🎯 Цель проекта
+            </div>
+            <div class="card-content">
+                <p>Освоить понятия теории множеств и операции над ними <strong>(объединение ∪, пересечение ∩, разность \ )</strong> на практике, научиться группировать объекты и визуализировать связи с помощью <strong>кругов Эйлера</strong>.</p>
+                <div class="badge">💡 Ключевая идея</div>
+                <p><strong>Проектный метод</strong> — не просто заучивать, а сразу применять. Создаём полезный продукт: <strong>«Коллекцию множеств»</strong> (таблица + круги Эйлера + чек-лист операций).</p>
+            </div>
+        </div>
+
+        <!-- РЕЗУЛЬТАТ / ПРОДУКТЫ -->
+        <div class="card">
+            <div class="card-header">
+                📦 ПРОДУКТ (на команду)
+            </div>
+            <div class="card-content">
+                <ul style="margin-left: 1.2rem; margin-bottom: 0.5rem;">
+                    <li>✅ Таблица множеств в Excel / Google Таблицах (2–3 множества)</li>
+                    <li>✅ Круги Эйлера (цифровые / на бумаге) с закрашенными операциями</li>
+                    <li>✅ Чек-лист операций: ∪ , ∩ , разность</li>
+                    <li>✅ Мини-презентация / видео «Наши множества за 2 минуты»</li>
+                </ul>
+                <div class="badge">📌 ИТОГОВЫЙ ПАКЕТ</div>
+                <p>Файлы: таблица (.xlsx/.gsheet) + изображение кругов + чек-лист + презентация.<br>
+                <strong>Публичная защита лучших работ и рефлексия.</strong></p>
+            </div>
+        </div>
+
+        <!-- РОЛИ В КОМАНДЕ (как в "Строковом санитаре") -->
+        <div class="card">
+            <div class="card-header">
+                🧑‍🤝‍🧑 РОЛИ В КОМАНДЕ (3–4 человека)
+            </div>
+            <div class="card-content">
+                <div class="role-list">
+                    <span class="role">🧑‍💼 Капитан</span>
+                    <span class="role">📊 Проектировщик множеств</span>
+                    <span class="role">🎨 Художник (круги Эйлера)</span>
+                    <span class="role">🔍 Тестировщик / аналитик</span>
+                    <span class="role">✍️ Оформитель таблиц</span>
+                </div>
+                <p><strong>Важно:</strong> Каждый участник вносит вклад в общую «Коллекцию множеств». Команда работает совместно: выбор темы, заполнение чек-листа, построение кругов Эйлера и подготовка защиты.</p>
+                <div class="questions" style="background: #eef2fa; margin-top: 12px;">
+                    📌 <strong>Девиз проекта:</strong> «Чётко, ясно, без проблем — разберёмся с множеством совсем!»
+                </div>
+            </div>
+        </div>
+
+        <!-- ВОПРОСЫ (ОСНОВОПОЛАГАЮЩИЙ + ПРОБЛЕМНЫЕ) аналог "Строкового санитара" -->
+        <div class="card">
+            <div class="card-header">
+                ❓ Вопросы, направляющие проект
+            </div>
+            <div class="card-content">
+                <div class="badge">🌍 Основополагающий вопрос</div>
+                <p style="font-weight: 500; margin-bottom: 12px;">Как объединить разные предметы в одну умную группу и зачем нам математика множеств в жизни?</p>
+                
+                <div class="badge">⚠️ Проблемные вопросы</div>
+                <ul style="margin-bottom: 12px;">
+                    <li>Почему «просто список» — это ещё не множество?</li>
+                    <li>Как показать на рисунке, что два множества пересекаются?</li>
+                    <li>В чём разница между объединением, пересечением и разностью множеств?</li>
+                </ul>
+                
+                <div class="badge">📘 Учебные вопросы</div>
+                <ul>
+                    <li>Что такое множество и элемент множества?</li>
+                    <li>Способы задания множества (список, описание)</li>
+                    <li>Операции ∪ , ∩ , \ (разность)</li>
+                    <li>Круги Эйлера для 2–3 множеств</li>
+                    <li>Как работать в Google Таблицах / Miro / Excel?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ПЛАН ПРОЕКТА (кратко, по этапам, как в "Строковом санитаре") -->
+        <div class="card">
+            <div class="card-header">
+                📅 План проекта (4 часа)
+            </div>
+            <div class="card-content">
+                <div class="plan-step">
+                    <strong>🧹 Подготовительный этап (Час 0)</strong><br>
+                    • Регистрация команд, выбор названия.<br>
+                    • Знакомство с правилами, просмотр видео «Что такое множество».<br>
+                    • Получение шаблонов таблиц и чек-листа.
+                </div>
+                <div class="plan-step">
+                    <strong>💡 Основной этап (Часы 1–2)</strong><br>
+                    • Занятие 1: выбор темы (игры, животные, предметы в рюкзаке). Составление 2 множеств по 5–7 элементов.<br>
+                    • Занятие 2: операции объединение, пересечение, разность. Заполнение чек-листа. Построение кругов Эйлера для двух множеств.
+                </div>
+                <div class="plan-step">
+                    <strong>🏆 Заключительный этап (Часы 3–4 + самост. работа)</strong><br>
+                    • Добавление третьего множества, доработка таблицы.<br>
+                    • Подготовка презентации (3–5 слайдов).<br>
+                    • Взаимное рецензирование (дружественная проверка), лист самооценки.<br>
+                    • Публичная защита лучших работ, рефлексия «Почему важно объединять и пересекать множества?».
+                </div>
+                <div class="badge">⭐ Итоговое награждение: сертификаты, публикация лучших «Коллекций множеств» на сайте проекта.</div>
+            </div>
+        </div>
+
+        <!-- ЧТО БУДУТ УМЕТЬ + ПЛАНИРУЕМЫЕ РЕЗУЛЬТАТЫ (личностные, метапредметные, предметные) -->
+        <div class="card">
+            <div class="card-header">
+                🧠 ПЛАНИРУЕМЫЕ РЕЗУЛЬТАТЫ
+            </div>
+            <div class="card-content">
+                <p><strong>После завершения проекта учащиеся приобретут:</strong></p>
+                <div class="badge">💎 Личностные</div>
+                <p>Ответственное отношение к совместному созданию продукта, умение доводить анализ групп объектов до конца, уважение к разным способам классификации.</p>
+                <div class="badge">🔗 Метапредметные</div>
+                <p>Критическое мышление (анализ групп), коммуникация в команде, цифровая грамотность (работа с таблицами, Miro, Google-сервисами).</p>
+                <div class="badge">💻 Предметные (информатика 7 класс)</div>
+                <ul style="margin-left: 1rem;">
+                    <li>Задавать множества двумя способами (списком и описанием).</li>
+                    <li>Выполнять операции объединения, пересечения и разности.</li>
+                    <li>Строить круги Эйлера для 2–3 множеств.</li>
+                    <li>Отличать «чёткое множество» от простого списка.</li>
+                </ul>
+                <div class="questions" style="margin-top: 10px;">
+                    🧪 <strong>Итоговый продукт</strong> — «Коллекция множеств» (таблица + круги Эйлера + чек-лист операций) оценивается по критериям: правильность множеств, верность операций, качество диаграмм.
+                </div>
+            </div>
+        </div>
+
+        <!-- ДЛЯ РОДИТЕЛЕЙ / ОРГАНИЗАЦИОННЫЙ БЛОК -->
+        <div class="card">
+            <div class="card-header">
+                👪 БУКЛЕТ ДЛЯ РОДИТЕЛЕЙ
+            </div>
+            <div class="card-content">
+                <p><strong>Почему проектный метод?</strong> Развивает самостоятельность, мотивацию, умение применять теорию на практике. Ваш ребёнок научится работать с цифровыми инструментами и выступать публично.</p>
+                <p>✔️ <strong>Нужно ваше письменное согласие</strong> на участие, поиск информации в интернете и работу в онлайн-таблицах.</p>
+                <p>✔️ Поддержка и понимание: ребёнок будет использовать доп. компьютерное время.</p>
+                <p><strong style="color:#c7254e;">❗Пожалуйста, не выполняйте задания за ребёнка — важен его собственный опыт открытия множеств!</strong></p>
+                <hr>
+                <p style="font-size:0.85rem;">📧 Контакт: orlyuelena@gmail.com<br>🏫 ГрГУ имени Янки Купалы, кафедра информатики</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- дополнительный блок: что делают учащиеся и зачем (как в буклете) -->
+    <div style="margin: 0 2rem 1.5rem 2rem; background: #e7f0f5; border-radius: 1.2rem; padding: 1.2rem 1.6rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+            <div>
+                <span style="font-weight: 800; font-size: 1.3rem;">✨ В ходе работы над проектом дети научатся:</span><br>
+                • Критически мыслить и анализировать группы объектов.<br>
+                • Работать в команде и использовать Google Таблицы / Miro.<br>
+                • Алгоритмическому подходу: от элементов к операциям над множествами.<br>
+                • Ответственности за общий результат.
+            </div>
+            <div style="font-size: 2rem;">🧩➡️📊</div>
+        </div>
+    </div>
+
+    <!-- Сетевой обмен + этапы как в оригинале строкового санитара (дополнительно) -->
+    <div class="grid" style="padding-top: 0;">
+        <div class="card">
+            <div class="card-header">
+                🌐 Сетевой формат / сотрудничество
+            </div>
+            <div class="card-content">
+                <p>Проект <strong>сетевой</strong>: команды из разных классов (или школ) обмениваются результатами, проводят взаимную проверку («дружественная проверка») по чек-листу операций. Итоговые «Коллекции множеств» публикуются на общем сайте проекта.</p>
+                <div class="badge">🤝 Критерии оценки для рецензентов</div>
+                <ul>
+                    <li>Правильность задания множеств (список/описание).</li>
+                    <li>Верность операций объединения, пересечения, разности.</li>
+                    <li>Качество кругов Эйлера (закрашены области ∪, ∩, \).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                ⚙️ Учебные материалы & ресурсы
+            </div>
+            <div class="card-content">
+                <p><strong>Инструменты:</strong> Google Таблицы / Excel, Miro, Google Рисунки, презентации (PowerPoint/Google Slides).</p>
+                <p><strong>Предметная область:</strong> Информатика 7 класс (тема «Множества и операции над ними»).</p>
+                <p><strong>Межпредметные связи:</strong> Русский язык (точность описания), Окружающий мир / биология (классификация животных).</p>
+                <p>📚 Образовательный стандарт Республики Беларусь (7 класс, общее среднее образование).</p>
+                <div class="badge">✏️ Стартовые умения</div>
+                <p>Читать и записывать объекты списком, начальный уровень работы в таблицах, рисовать простые фигуры.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер с автором и копирайтом -->
+    <div class="footer">
+        <p>© Орлюк Елена Витольдовна, 2026 • Гродненский государственный университет имени Янки Купалы</p>
+        <p>Сетевой проект «Множества: собери друзей» • 7 класс • Лицензия: свободное распространение для образовательных целей</p>
+        <p style="font-size:0.7rem; opacity:0.7;">✨ «Чётко, ясно, без проблем — разберёмся с множеством совсем!» ✨</p>
+    </div>
+</div>
+</body>
+</html>
